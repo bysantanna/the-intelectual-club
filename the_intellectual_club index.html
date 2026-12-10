@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Intellectual Club</title>
+<style>
+:root{color-scheme:light;--bg:#f4f0e8;--paper:#fbf9f4;--ink:#292820;--muted:#777366;--line:#d8d1c3;--accent:#665c49}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:850px;margin:0 auto;padding:32px 22px 60px}.mast{border-bottom:1px solid var(--line);padding-bottom:18px}
+.eyebrow,.small,.chip,.btn,.tab,textarea{font-family:Arial,sans-serif}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.topline,.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.mast h1{font-size:clamp(38px,8vw,64px);line-height:.98;letter-spacing:-2px;margin:22px 0 12px}.mast h1 em{font-weight:400}.sub{font:13px/1.65 Arial,sans-serif;color:var(--muted);max-width:600px}
+section{margin-top:26px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip,.btn,.tab{cursor:pointer}.chip{border:1px solid var(--line);background:transparent;padding:8px 11px;border-radius:3px;font-size:11px;color:var(--muted)}.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:23px}.topic{font-size:clamp(25px,5vw,38px);line-height:1.18;margin:16px 0}.small{font-size:11px;color:var(--muted);line-height:1.5}
+.btn{padding:12px 15px;border:1px solid var(--line);background:transparent;border-radius:3px;font-size:12px;color:var(--ink)}.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.meta{border-top:1px solid var(--line);padding-top:13px;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.timer{font-size:40px;margin:12px 0}.progress{height:3px;background:var(--line);margin-top:12px}.progress span{display:block;height:100%;background:var(--accent);width:0}
+textarea{width:100%;min-height:120px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-top:12px}.tab{padding:10px 0;border:0;border-bottom:1px solid transparent;background:none;font-size:11px;color:var(--muted)}.tab.active{border-color:var(--ink);color:var(--ink)}
+.archive{display:grid;gap:9px;margin-top:12px}.entry{padding:15px;background:var(--paper);border:1px solid var(--line)}.entry h3{font-size:18px;font-weight:400;margin:8px 0}.entry p{font:13px/1.55 Arial,sans-serif;color:var(--muted);white-space:pre-wrap}.entry button{margin-top:8px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:35px}
+@media(max-width:560px){main{padding:24px 15px 45px}.paper{padding:18px}.grid{grid-template-columns:1fr}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="topline"><span class="eyebrow">Independent intellectual journal · Nº 001</span><span class="eyebrow">Est. 2026</span></div>
+ <h1>THE INTELLECTUAL<br><em>CLUB.</em></h1>
+ <p class="sub">Um espaço para curiosidades, ideias inquietas e pensamentos que merecem ser desenvolvidos.</p>
+ <div class="topline" style="margin-top:20px"><span class="eyebrow">Explore · Question · Understand</span><span class="small">VOL. I — THE MIND</span></div>
+</header>
+<section>
+ <div class="between"><span class="eyebrow">01 / Selecione uma editoria</span><span class="small">9 editorias</span></div>
+ <div class="chips" id="categories"></div>
+</section>
+<section class="paper">
+ <div class="between"><span class="eyebrow">02 / A pauta de hoje</span><span class="small" id="number">ISSUE Nº 001</span></div>
+ <div class="small" style="margin-top:25px" id="topiccat">FILOSOFIA</div>
+ <div class="topic" id="topic"></div><p class="sub" id="description"></p>
+ <div class="actions"><button class="btn primary" id="spin">↻ Sortear outra pauta</button><button class="btn" id="save">♡ Salvar pauta</button></div>
+ <div class="between meta"><span class="small" id="difficulty"></span><span class="small" id="savedcount">0 PAUTAS SALVAS</span></div>
+</section>
+<section class="grid">
+ <div class="paper"><div class="eyebrow">03 / Pesquisa</div><div class="timer" id="researchTime">10:00</div><p class="small">Investigue o assunto. Busque fontes e referências.</p><button class="btn" id="researchStart">⌕ Iniciar pesquisa</button></div>
+ <div class="paper"><div class="eyebrow">04 / Oratória</div><div class="timer" id="speechTime">01:00</div><p class="small">Organize seu raciocínio e defenda uma ideia.</p><button class="btn" id="speechStart">◉ Iniciar fala</button></div>
+</section>
+<p class="small" id="timerStatus" aria-live="polite">Seu desafio começa quando você decidir.</p>
+<section class="paper">
+ <div class="eyebrow">05 / Caderno de reflexão</div><h2 style="font-weight:400;font-size:23px;margin:12px 0">O que ficou dessa investigação?</h2>
+ <textarea id="notes" placeholder="Registre suas hipóteses, argumentos, dúvidas e descobertas..."></textarea>
+ <div class="actions"><button class="btn primary" id="saveNote">Guardar reflexão</button></div><p class="small" id="noteStatus" aria-live="polite"></p>
+</section>
+<section>
+ <div class="between"><span class="eyebrow">06 / Seu arquivo pessoal</span><span class="small" id="archiveCount">0 registros</span></div>
+ <div class="tabs"><button class="tab active" data-tab="saved">PAUTAS SALVAS</button><button class="tab" data-tab="notes">REFLEXÕES</button></div>
+ <div class="archive" id="archive"><p class="small">Seu arquivo está esperando pelas primeiras ideias.</p></div>
+</section>
+<footer class="between"><span class="eyebrow">A mind that questions, grows.</span><span class="small">THE INTELLECTUAL CLUB © 2026</span></footer>
+</main>
+<script>
+const data={
+"Psicologia & Neurociência":[
+["A memória é uma reconstrução ou um registro?","Investigue a memória reconstrutiva, falsas lembranças e o papel das emoções.","Avançado"],
+["Como a infância influencia a formação da personalidade?","Explore desenvolvimento infantil, ambiente, vínculos e temperamento.","Intermediário"],
+["O cérebro humano pode ser educado para aprender melhor?","Pesquise neuroplasticidade, aprendizagem e consolidação de memórias.","Intermediário"],
+["Por que precisamos da aprovação dos outros?","Investigue pertencimento, autoestima, influência social e comportamento.","Intermediário"],
+["A inteligência é uma capacidade única?","Compare teorias da inteligência, cognição e habilidades humanas.","Avançado"],
+["Como as emoções interferem nas decisões?","Explore vieses cognitivos, tomada de decisão e neurociência afetiva.","Intermediário"]],
+"Filosofia":[
+["A beleza é uma propriedade das coisas ou uma construção do observador?","Investigue diferentes concepções de beleza e a influência da cultura.","Intermediário"],
+["É possível ser livre em uma sociedade que nos condiciona?","Explore liberdade, determinismo e estruturas sociais.","Avançado"],
+["O que significa viver uma vida boa?","Compare Aristóteles, estoicismo e concepções contemporâneas de felicidade.","Intermediário"],
+["A moral é universal ou culturalmente construída?","Investigue relativismo moral, ética e universalismo.","Avançado"],
+["O conhecimento é sempre uma forma de poder?","Relacione epistemologia, Foucault e produção do conhecimento.","Avançado"]],
+"Literatura":[
+["Por que os personagens trágicos continuam nos fascinando?","Investigue tragédia, catarse e a construção do herói trágico.","Intermediário"],
+["O grotesco pode ser considerado uma forma de beleza?","Explore Bakhtin, estética, carnavalização e transgressão artística.","Avançado"],
+["A literatura consegue transformar a realidade social?","Pesquise literatura engajada, crítica social e movimentos literários.","Intermediário"],
+["O narrador é necessariamente confiável?","Investigue narradores não confiáveis e perspectivas narrativas.","Intermediário"],
+["Por que os clássicos permanecem relevantes?","Reflita sobre cânone, tradição e interpretação histórica.","Intermediário"]],
+"História":[
+["Como as revoluções transformam a ideia de cidadania?","Compare processos revolucionários e suas heranças políticas.","Intermediário"],
+["A imprensa realmente constrói a opinião pública?","Investigue imprensa, propaganda e circulação de ideias na história.","Intermediário"],
+["Como o Iluminismo transformou a política moderna?","Explore razão, direitos, soberania e pensamento iluminista.","Intermediário"],
+["O que fez o Império Romano sobreviver tanto tempo?","Investigue instituições, expansão, economia e cultura romana.","Intermediário"]],
+"Política & Sociedade":[
+["A democracia está em crise ou em transformação?","Investigue representação, participação e instituições democráticas.","Avançado"],
+["A desigualdade é um problema econômico ou político?","Compare teorias de justiça e distribuição de recursos.","Avançado"],
+["O poder está nas instituições ou nas relações cotidianas?","Explore teorias do poder e estruturas sociais.","Avançado"],
+["As redes sociais fortalecem ou enfraquecem o debate público?","Investigue polarização, algoritmos e esfera pública.","Intermediário"]],
+"Educação":[
+["A escola deve formar trabalhadores ou cidadãos?","Investigue objetivos da educação, Paulo Freire e formação crítica.","Intermediário"],
+["Toda criança aprende da mesma maneira?","Explore diferenças individuais, inclusão e teorias da aprendizagem.","Intermediário"],
+["A educação pode reduzir desigualdades sociais?","Investigue capital cultural, acesso e mobilidade social.","Avançado"],
+["Qual é o papel da brincadeira no desenvolvimento infantil?","Pesquise Piaget, Vygotsky e desenvolvimento socioemocional.","Intermediário"]],
+"Artes & Estética":[
+["O que diferencia o belo, o sublime e o grotesco?","Compare categorias estéticas e seus contextos históricos.","Avançado"],
+["A arte precisa ser compreendida para ser apreciada?","Investigue interpretação, intenção artística e experiência estética.","Intermediário"],
+["Como a arquitetura expressa relações de poder?","Explore urbanismo, monumentalidade e história da arquitetura.","Intermediário"],
+["O feio pode provocar uma experiência estética?","Investigue o papel da deformidade, estranhamento e ruptura.","Intermediário"]],
+"Ciência & Tecnologia":[
+["A inteligência artificial pode produzir conhecimento?","Investigue modelos de linguagem, epistemologia e cognição.","Avançado"],
+["A tecnologia está alterando nossa capacidade de atenção?","Explore atenção, hábitos digitais e evidências científicas.","Intermediário"],
+["Quais são os limites éticos da neurotecnologia?","Pesquise neurodireitos, privacidade e intervenções cerebrais.","Avançado"],
+["O progresso científico é necessariamente progresso humano?","Compare desenvolvimento tecnológico, ética e sociedade.","Intermediário"]],
+"Cultura & Atualidades":[
+["Por que a nostalgia se tornou um fenômeno cultural?","Investigue memória coletiva, consumo e identidade.","Intermediário"],
+["A cultura de celebridades altera nossos valores?","Explore representação, influência e indústria cultural.","Intermediário"],
+["O que define uma geração?","Investigue transformações históricas, linguagem e identidade coletiva.","Intermediário"],
+["A sociedade contemporânea está perdendo a capacidade de diálogo?","Explore esfera pública, polarização e comunicação.","Avançado"]]};
+
+const extra={
+"Psicologia & Neurociência":[
+["O que diferencia emoção, sentimento e humor?","Compare conceitos da psicologia e da neurociência afetiva.","Intermediário"],
+["Como o estresse crônico afeta a aprendizagem?","Investigue atenção, memória e respostas fisiológicas ao estresse.","Avançado"],
+["Por que formamos hábitos?","Explore aprendizagem por reforço, repetição e contexto.","Intermediário"],
+["O que é dissonância cognitiva?","Analise como as pessoas lidam com crenças e atitudes contraditórias.","Intermediário"],
+["Como o sono participa da consolidação da memória?","Pesquise ciclos do sono, memória e aprendizagem.","Intermediário"],
+["Existe uma idade ideal para aprender uma língua?","Investigue períodos sensíveis, plasticidade e aprendizagem ao longo da vida.","Avançado"],
+["Como se desenvolve a empatia?","Explore componentes cognitivos e afetivos da empatia.","Intermediário"],
+["Por que procrastinamos mesmo sabendo das consequências?","Investigue autorregulação, recompensa imediata e emoções.","Intermediário"],
+["Como a atenção seletiva funciona?","Estude filtros atencionais, distração e limites cognitivos.","Intermediário"],
+["O que são funções executivas?","Explore memória de trabalho, flexibilidade cognitiva e controle inibitório.","Intermediário"],
+["A personalidade muda ao longo da vida?","Compare teorias dos traços e pesquisas longitudinais.","Avançado"],
+["Como o ambiente influencia a expressão dos genes?","Investigue interação entre genética, ambiente e desenvolvimento.","Avançado"],
+["Por que lembranças da infância são fragmentadas?","Pesquise amnésia infantil e desenvolvimento da memória autobiográfica.","Avançado"],
+["O que torna uma recompensa motivadora?","Explore dopamina, expectativa e aprendizagem por recompensa.","Avançado"],
+["Como preconceitos inconscientes influenciam decisões?","Investigue vieses implícitos e limites de sua mensuração.","Avançado"],
+["Qual é a relação entre linguagem e pensamento?","Compare hipóteses sobre linguagem, cognição e representação mental.","Avançado"],
+["Como crianças desenvolvem a teoria da mente?","Pesquise atribuição de crenças, intenções e perspectivas alheias.","Intermediário"],
+["O que é regulação emocional?","Investigue estratégias, desenvolvimento e contexto social.","Intermediário"],
+["A criatividade pode ser treinada?","Explore pensamento divergente, repertório e prática deliberada.","Intermediário"],
+["Como o cérebro processa a dor?","Estude dimensões sensoriais, emocionais e cognitivas da dor.","Avançado"],
+["Por que somos suscetíveis ao efeito manada?","Investigue conformidade, influência social e tomada de decisão.","Intermediário"],
+["O que diferencia aprendizagem implícita e explícita?","Compare mecanismos, exemplos e aplicações educacionais.","Intermediário"],
+["Como o brincar contribui para a autorregulação?","Relacione brincadeira, funções executivas e desenvolvimento infantil.","Intermediário"],
+["Até que ponto a genética explica diferenças individuais?","Analise herdabilidade e seus limites interpretativos.","Avançado"]
+],
+"Filosofia":[
+["O que podemos realmente conhecer?","Investigue ceticismo, racionalismo e empirismo.","Avançado"],
+["A verdade depende de quem a enuncia?","Compare teorias da verdade e perspectivas relativistas.","Avançado"],
+["O que faz uma ação ser justa?","Explore justiça distributiva, equidade e mérito.","Intermediário"],
+["Temos deveres morais com as gerações futuras?","Investigue ética ambiental e responsabilidade intergeracional.","Avançado"],
+["A identidade pessoal permanece a mesma ao longo do tempo?","Compare memória, continuidade psicológica e identidade.","Avançado"],
+["A felicidade deve ser o objetivo da vida?","Contraste hedonismo, eudaimonia e dever moral.","Intermediário"],
+["É possível separar conhecimento e poder?","Investigue relações entre saber, instituições e autoridade.","Avançado"],
+["O que significa pensar por si mesmo?","Explore autonomia intelectual, esclarecimento e crítica.","Intermediário"],
+["A linguagem limita aquilo que podemos pensar?","Relacione filosofia da linguagem e relatividade linguística.","Avançado"],
+["Existe uma natureza humana universal?","Compare concepções filosóficas sobre essência e cultura.","Avançado"],
+["O sofrimento pode produzir sentido?","Investigue estoicismo, existencialismo e filosofia do absurdo.","Intermediário"],
+["A intenção importa mais que a consequência?","Compare deontologia e consequencialismo.","Intermediário"],
+["O que devemos às pessoas desconhecidas?","Explore universalismo moral, solidariedade e cosmopolitismo.","Avançado"],
+["A tecnologia modifica nossa concepção de liberdade?","Analise vigilância, autonomia e determinismo tecnológico.","Intermediário"],
+["O que é uma vida autêntica?","Compare Kierkegaard, Heidegger e Sartre.","Avançado"],
+["A dúvida é o começo do conhecimento?","Investigue Descartes e tradições céticas.","Intermediário"],
+["Podemos julgar o passado com valores do presente?","Explore presentismo, historicismo e responsabilidade moral.","Avançado"],
+["O que diferencia opinião, crença e conhecimento?","Investigue epistemologia e justificação.","Intermediário"],
+["A arte pode comunicar verdades que a razão não alcança?","Relacione estética, experiência e conhecimento.","Avançado"],
+["A liberdade exige responsabilidade?","Explore liberdade existencial e responsabilidade ética.","Intermediário"],
+["O ser humano é naturalmente bom ou mau?","Compare Hobbes, Rousseau e outras concepções antropológicas.","Intermediário"],
+["O que torna uma lei legítima?","Investigue positivismo jurídico, direito natural e consentimento.","Avançado"],
+["A morte dá sentido à existência?","Explore finitude, temporalidade e filosofia existencial.","Intermediário"],
+["É possível uma sociedade sem hierarquias?","Analise autoridade, igualdade e organização política.","Avançado"],
+["O silêncio também pode ser uma forma de linguagem?","Investigue comunicação, ausência e significado.","Intermediário"]
+],
+"Literatura":[
+["Como o espaço de uma narrativa constrói significado?","Analise cenário, atmosfera e simbolismo espacial.","Intermediário"],
+["O que caracteriza o realismo mágico?","Investigue convenções, autores e contextos latino-americanos.","Intermediário"],
+["Como a literatura representa a loucura?","Compare personagens, narradores e discursos históricos sobre a razão.","Avançado"],
+["O que é fluxo de consciência?","Explore técnica narrativa e representação da interioridade.","Intermediário"],
+["A poesia precisa obedecer à métrica?","Compare formas fixas, verso livre e musicalidade.","Intermediário"],
+["Como a literatura constrói a figura do herói?","Investigue arquétipos, anti-heróis e transformações históricas.","Intermediário"],
+["O que torna uma distopia convincente?","Analise controle social, linguagem e futuros imaginados.","Intermediário"],
+["Como o romantismo transformou a ideia de indivíduo?","Explore subjetividade, natureza e idealização.","Intermediário"],
+["O humor pode ser uma ferramenta de crítica social?","Investigue sátira, ironia e paródia.","Intermediário"],
+["Como a literatura brasileira representa a desigualdade?","Compare obras e períodos da tradição brasileira.","Avançado"],
+["O que é intertextualidade?","Explore diálogo entre obras, alusões e reescritas.","Intermediário"],
+["Como narrativas de memória misturam fato e ficção?","Investigue autobiografia, autoficção e memória literária.","Avançado"],
+["O livro muda quando muda seu leitor?","Reflita sobre recepção, interpretação e horizonte histórico.","Intermediário"],
+["Qual é o papel do silêncio em uma narrativa?","Analise omissões, subtexto e aquilo que não é dito.","Intermediário"],
+["Como o espaço urbano aparece na literatura?","Investigue cidade, modernidade e experiência social.","Intermediário"],
+["O que caracteriza a literatura gótica?","Explore sublime, medo, ruínas e atmosfera.","Intermediário"],
+["Como a literatura infantil trata temas difíceis?","Analise morte, medo, identidade e formação do leitor.","Intermediário"],
+["O que diferencia conto, novela e romance?","Compare extensão, estrutura e desenvolvimento narrativo.","Básico"],
+["Como o colonialismo aparece na literatura?","Investigue representação, voz e crítica pós-colonial.","Avançado"],
+["A tradução literária é uma forma de criação?","Explore equivalência, escolhas estilísticas e intraduzibilidade.","Avançado"],
+["Como funciona a ironia dramática?","Analise discrepância entre conhecimento do público e das personagens.","Intermediário"],
+["O que é cânone literário e quem o constrói?","Investigue instituições, crítica e disputas culturais.","Avançado"],
+["Como a literatura representa o tempo?","Explore cronologia, memória, antecipação e ritmo narrativo.","Intermediário"],
+["O que aproxima mito e literatura?","Investigue arquétipos, tradição oral e reinterpretação.","Intermediário"],
+["Como a literatura pode questionar a própria linguagem?","Explore metalinguagem e experimentação formal.","Avançado"]
+],
+"História":[
+["Como a escrita transformou as sociedades antigas?","Investigue administração, memória e poder nas primeiras civilizações.","Intermediário"],
+["Quais foram as consequências históricas da expansão marítima?","Analise comércio, colonização e circulação de pessoas e ideias.","Intermediário"],
+["Como funcionava a sociedade feudal?","Explore relações de dependência, poder e produção.","Básico"],
+["O Renascimento foi uma ruptura com a Idade Média?","Compare continuidades e transformações culturais.","Intermediário"],
+["Como a Reforma Protestante alterou a Europa?","Investigue religião, política e conflitos confessionais.","Intermediário"],
+["Quais interesses impulsionaram a Revolução Industrial?","Analise tecnologia, capital, trabalho e urbanização.","Intermediário"],
+["Como o imperialismo redesenhou a África?","Investigue partilha territorial, resistência e consequências coloniais.","Avançado"],
+["O que explica a independência do Haiti?","Explore escravidão, revolução e ordem atlântica.","Intermediário"],
+["Como se formou o Estado brasileiro?","Investigue Independência, Império e construção institucional.","Intermediário"],
+["Quais foram os limites da abolição no Brasil?","Analise pós-abolição, cidadania e desigualdade racial histórica.","Avançado"],
+["Como a Era Vargas transformou o trabalho no Brasil?","Explore legislação trabalhista, industrialização e autoritarismo.","Intermediário"],
+["O que caracterizou a ditadura militar brasileira?","Investigue autoritarismo, resistência e redemocratização.","Intermediário"],
+["Como a Guerra Fria influenciou países latino-americanos?","Analise intervenções, alinhamentos e disputas ideológicas.","Avançado"],
+["Por que a Primeira Guerra Mundial foi um conflito global?","Explore alianças, imperialismo e transformações geopolíticas.","Intermediário"],
+["Como o Tratado de Versalhes afetou a Europa?","Investigue reparações, fronteiras e instabilidade política.","Intermediário"],
+["Quais fatores contribuíram para a Revolução Russa?","Analise crise social, guerra e movimentos revolucionários.","Intermediário"],
+["Como o fascismo chegou ao poder na Itália?","Investigue crise liberal, nacionalismo e mobilização política.","Intermediário"],
+["O que mudou com a descolonização afro-asiática?","Explore independências, nacionalismos e Guerra Fria.","Avançado"],
+["Como a história das mulheres foi construída e apagada?","Investigue fontes, trabalho e participação política feminina.","Avançado"],
+["Qual foi o papel das epidemias na história?","Compare impactos demográficos, sociais e institucionais.","Intermediário"],
+["Como a imprensa participou da formação dos Estados modernos?","Explore circulação de ideias, censura e opinião pública.","Intermediário"],
+["O que foi a política do café com leite?","Investigue oligarquias, federalismo e Primeira República.","Básico"],
+["Como povos indígenas resistiram à colonização no Brasil?","Analise estratégias, alianças e permanências culturais.","Avançado"],
+["O que a queda do Muro de Berlim simbolizou?","Explore reunificação alemã e transformações da ordem mundial.","Intermediário"],
+["Como a memória de guerras é construída?","Investigue monumentos, testemunhos e disputas de memória.","Avançado"],
+["Como a escravidão estruturou a economia atlântica?","Analise tráfico, plantation e resistências escravizadas.","Avançado"]
+],
+"Política & Sociedade":[
+["O que diferencia Estado, governo e nação?","Esclareça conceitos fundamentais da ciência política.","Básico"],
+["Como sistemas eleitorais influenciam a representação?","Compare modelos majoritários e proporcionais.","Intermediário"],
+["O que é populismo e por que o conceito é controverso?","Investigue lideranças, discurso e mobilização popular.","Avançado"],
+["A liberdade de expressão tem limites?","Explore direitos, danos, regulação e debate público.","Avançado"],
+["Como políticas públicas são formuladas?","Investigue agenda, implementação e avaliação.","Intermediário"],
+["O que significa participação política além do voto?","Analise movimentos sociais, conselhos e ação coletiva.","Intermediário"],
+["Como a desigualdade territorial afeta oportunidades?","Explore segregação urbana, infraestrutura e acesso a serviços.","Intermediário"],
+["O que é sociedade civil?","Investigue associações, organizações e participação democrática.","Básico"],
+["Como funcionam os mecanismos de freios e contrapesos?","Analise separação de poderes e controles institucionais.","Intermediário"],
+["A meritocracia explica o sucesso individual?","Questione oportunidades, origem social e mobilidade.","Avançado"],
+["Como a desinformação afeta eleições?","Investigue circulação de conteúdo falso e confiança institucional.","Avançado"],
+["O que caracteriza um movimento social?","Explore repertórios de ação, identidade e mobilização.","Intermediário"],
+["Como a opinião pública é medida?","Analise pesquisas, amostragem e interpretação de resultados.","Intermediário"],
+["Qual é a relação entre segurança pública e direitos humanos?","Investigue prevenção, policiamento e garantias constitucionais.","Avançado"],
+["O que é justiça restaurativa?","Explore responsabilização, reparação e resolução de conflitos.","Intermediário"],
+["Como o trabalho informal transforma a sociedade?","Analise proteção social, renda e organização econômica.","Intermediário"],
+["O que significa cidadania digital?","Investigue direitos, acesso e participação na internet.","Intermediário"],
+["Como a política influencia a produção científica?","Explore financiamento, prioridades e autonomia acadêmica.","Avançado"],
+["O que explica a polarização política?","Investigue identidade partidária, mídia e conflito social.","Avançado"],
+["Como funciona o federalismo brasileiro?","Analise competências e relações entre União, estados e municípios.","Intermediário"],
+["A privacidade é um direito individual ou coletivo?","Explore vigilância, dados pessoais e interesse público.","Avançado"],
+["Como o sistema tributário pode reduzir desigualdades?","Investigue progressividade, regressividade e distribuição de renda.","Avançado"],
+["Qual é o papel dos sindicatos hoje?","Analise representação, negociação e transformações do trabalho.","Intermediário"],
+["Como a migração transforma identidades nacionais?","Explore pertencimento, integração e xenofobia.","Intermediário"],
+["O que torna uma instituição politicamente confiável?","Investigue transparência, legitimidade e prestação de contas.","Avançado"],
+["Como a opinião pública influencia decisões governamentais?","Explore pressão social, representação e responsividade.","Intermediário"]
+],
+"Educação":[
+["O que significa alfabetizar para além de decodificar palavras?","Investigue letramento, práticas sociais e compreensão.","Intermediário"],
+["Como avaliar a aprendizagem sem reduzir tudo a notas?","Explore avaliação formativa, feedback e evidências de aprendizagem.","Intermediário"],
+["Qual é o impacto da desigualdade digital na escola?","Analise acesso, letramento digital e oportunidades educacionais.","Intermediário"],
+["Como a relação professor-aluno influencia a aprendizagem?","Investigue vínculo, expectativas e clima escolar.","Intermediário"],
+["O que caracteriza uma educação inclusiva?","Explore acessibilidade, desenho universal e participação.","Intermediário"],
+["Como a educação infantil contribui para a vida coletiva?","Investigue socialização, linguagem e autonomia.","Intermediário"],
+["A disciplina escolar deve priorizar controle ou autonomia?","Compare modelos de gestão de sala e autorregulação.","Intermediário"],
+["Como ensinar pensamento crítico?","Explore argumentação, avaliação de fontes e metacognição.","Intermediário"],
+["Qual é o papel da família no processo educativo?","Investigue parceria escola-família e contextos socioculturais.","Intermediário"],
+["Como a literatura pode apoiar a formação socioemocional?","Explore leitura compartilhada, identificação e diálogo.","Intermediário"],
+["O que é currículo oculto?","Analise normas, valores e hierarquias transmitidos na escola.","Avançado"],
+["Como a escola pode prevenir o bullying?","Investigue clima escolar, prevenção e intervenção.","Intermediário"],
+["Quais são as contribuições de Paulo Freire para a educação?","Explore diálogo, conscientização e educação problematizadora.","Intermediário"],
+["Como Vygotsky explica a aprendizagem social?","Estude mediação, linguagem e zona de desenvolvimento proximal.","Intermediário"],
+["O que Piaget entende por desenvolvimento cognitivo?","Investigue estágios, construção do conhecimento e adaptação.","Intermediário"],
+["Como a brincadeira simbólica favorece a linguagem?","Relacione imaginação, representação e desenvolvimento infantil.","Intermediário"],
+["O que é desenho universal para aprendizagem?","Explore múltiplas formas de engajamento, representação e expressão.","Avançado"],
+["Como a formação docente deve acompanhar mudanças tecnológicas?","Investigue competências digitais e reflexão pedagógica.","Intermediário"],
+["A educação domiciliar substitui a experiência escolar?","Analise socialização, regulação e evidências educacionais.","Avançado"],
+["Como bibliotecas escolares influenciam hábitos de leitura?","Explore acesso, mediação e cultura leitora.","Intermediário"],
+["O que explica a evasão escolar?","Investigue fatores econômicos, institucionais e subjetivos.","Avançado"],
+["Como ensinar crianças a reconhecer informações falsas?","Explore alfabetização midiática e checagem de fontes.","Intermediário"],
+["Qual é a importância da educação artística?","Investigue expressão, percepção e pensamento criativo.","Intermediário"],
+["Como a educação pode promover consciência ambiental?","Explore currículo, participação e práticas sustentáveis.","Intermediário"],
+["O que caracteriza uma escola democrática?","Investigue gestão participativa, voz estudantil e autonomia.","Avançado"],
+["Como políticas de primeira infância podem reduzir desigualdades?","Analise cuidado, educação e proteção social nos primeiros anos.","Avançado"]
+],
+"Artes & Estética":[
+["O que é o sublime na filosofia de Kant?","Investigue grandeza, imaginação e experiência estética.","Avançado"],
+["Como o barroco utiliza contraste e movimento?","Analise teatralidade, luz e contexto histórico.","Intermediário"],
+["Por que ruínas despertam fascínio estético?","Explore memória, passagem do tempo e romantismo.","Intermediário"],
+["Como a fotografia transformou a ideia de realidade?","Investigue enquadramento, documento e construção visual.","Intermediário"],
+["O que caracteriza a arte conceitual?","Explore ideia, objeto e questionamento institucional.","Intermediário"],
+["Como museus decidem o que merece ser preservado?","Investigue curadoria, patrimônio e disputas de memória.","Avançado"],
+["A arquitetura pode produzir emoções?","Analise escala, luz, materialidade e experiência espacial.","Intermediário"],
+["Como o expressionismo representa a subjetividade?","Explore distorção, cor e contexto moderno.","Intermediário"],
+["O que diferencia artesanato, design e arte?","Investigue função, autoria e fronteiras culturais.","Intermediário"],
+["Como a moda expressa identidade e poder?","Analise corpo, distinção social e códigos culturais.","Intermediário"],
+["O que é patrimônio imaterial?","Explore práticas, saberes e políticas de preservação.","Básico"],
+["Como a arte urbana transforma espaços públicos?","Investigue grafite, intervenção e disputa pelo espaço.","Intermediário"],
+["Por que a simetria é associada à beleza?","Explore proporção, percepção e tradições estéticas.","Intermediário"],
+["Como o cinema constrói a experiência do tempo?","Analise montagem, duração e narrativa visual.","Intermediário"],
+["O que é uma vanguarda artística?","Investigue ruptura, manifesto e experimentação.","Intermediário"],
+["Como a arte aborda temas políticos sem ser panfletária?","Explore alegoria, crítica e autonomia estética.","Avançado"],
+["O que torna uma obra de arte controversa?","Investigue censura, contexto e limites da representação.","Intermediário"],
+["Como o neoclassicismo retomou a Antiguidade?","Explore modelos clássicos e valores iluministas.","Intermediário"],
+["Qual é a relação entre música e memória?","Investigue associação autobiográfica e experiência sonora.","Intermediário"],
+["Como a iluminação altera a percepção de uma pintura?","Analise técnica, composição e atmosfera.","Intermediário"],
+["O que é estética do cotidiano?","Explore experiências sensoriais fora das instituições artísticas.","Avançado"],
+["Como o surrealismo explorou o inconsciente?","Investigue sonho, automatismo e imaginação.","Intermediário"],
+["A restauração deve preservar marcas do tempo?","Explore autenticidade, conservação e intervenção.","Avançado"],
+["Como a arte digital desafia a ideia de original?","Investigue reprodução, autoria e obra imaterial.","Avançado"],
+["O que é kitsch e por que é frequentemente desprezado?","Explore gosto, cultura de massa e hierarquias estéticas.","Avançado"],
+["Como jardins expressam concepções de natureza e ordem?","Compare jardins históricos e suas ideias culturais.","Intermediário"]
+],
+"Ciência & Tecnologia":[
+["Como funciona o método científico?","Investigue hipóteses, evidências, revisão e falseabilidade.","Básico"],
+["O que diferencia correlação e causalidade?","Explore desenhos de pesquisa e erros de interpretação.","Intermediário"],
+["Como vacinas treinam o sistema imunológico?","Pesquise memória imunológica e saúde coletiva.","Intermediário"],
+["O que é edição genética e quais são seus dilemas?","Investigue CRISPR, aplicações e bioética.","Avançado"],
+["Como mudanças climáticas são estudadas?","Explore modelos, indicadores e atribuição científica.","Intermediário"],
+["O que sabemos sobre a origem do universo?","Investigue Big Bang, evidências e perguntas em aberto.","Intermediário"],
+["Como algoritmos recomendam conteúdos?","Analise dados, objetivos de otimização e efeitos sociais.","Intermediário"],
+["O que é computação quântica?","Explore qubits, superposição e aplicações possíveis.","Avançado"],
+["Como sensores e dispositivos vestíveis monitoram o corpo?","Investigue sinais fisiológicos, precisão e privacidade.","Intermediário"],
+["Quais são os desafios éticos da pesquisa com seres humanos?","Explore consentimento, risco e comitês de ética.","Avançado"],
+["Como a resistência bacteriana evolui?","Investigue seleção natural e uso de antimicrobianos.","Intermediário"],
+["O que são vieses em sistemas de inteligência artificial?","Analise dados de treinamento, avaliação e impactos sociais.","Avançado"],
+["Como funciona a energia solar?","Explore conversão fotovoltaica e limites de armazenamento.","Básico"],
+["O que a exploração espacial revela sobre a Terra?","Investigue observação, clima e cooperação científica.","Intermediário"],
+["Como surgem novas espécies?","Explore seleção natural, deriva genética e especiação.","Intermediário"],
+["O que é economia circular?","Investigue desenho de produtos, reutilização e resíduos.","Intermediário"],
+["Como a ciência diferencia evidência forte de evidência fraca?","Explore qualidade metodológica, replicação e revisão por pares.","Avançado"],
+["Quais são os limites atuais da robótica?","Analise percepção, movimento e interação humana.","Intermediário"],
+["Como funciona a criptografia na vida cotidiana?","Explore proteção de dados, chaves e comunicação segura.","Intermediário"],
+["O que são materiais inteligentes?","Investigue materiais responsivos e aplicações tecnológicas.","Avançado"],
+["Como a poluição afeta ecossistemas urbanos?","Explore qualidade do ar, água e biodiversidade.","Intermediário"],
+["O que a neuroimagem consegue mostrar — e o que não consegue?","Analise métodos, inferências e limites de interpretação.","Avançado"],
+["Como surgiram os computadores pessoais?","Investigue inovação, indústria e transformação social.","Intermediário"],
+["A automação elimina ou transforma empregos?","Explore história tecnológica, tarefas e requalificação.","Avançado"],
+["Como se mede a biodiversidade?","Investigue riqueza, abundância e conservação.","Intermediário"],
+["O que é ciência cidadã?","Explore participação pública na produção de dados científicos.","Básico"]
+],
+"Cultura & Atualidades":[
+["Como tendências virais se transformam em fenômenos globais?","Investigue plataformas, imitação e circulação cultural.","Intermediário"],
+["O que significa consumo consciente?","Explore publicidade, escolhas individuais e cadeias produtivas.","Intermediário"],
+["Como a cultura do trabalho afeta nossa identidade?","Investigue vocação, produtividade e reconhecimento social.","Intermediário"],
+["Por que teorias da conspiração atraem pessoas?","Explore confiança, incerteza e raciocínio motivado.","Avançado"],
+["Como memes funcionam como linguagem política?","Analise humor, símbolos e circulação digital.","Intermediário"],
+["O que define patrimônio cultural de uma comunidade?","Investigue memória, pertencimento e preservação.","Intermediário"],
+["Como a globalização transforma hábitos alimentares?","Explore circulação, identidade e indústria alimentar.","Intermediário"],
+["Por que os festivais são importantes para a vida coletiva?","Investigue rituais, economia e pertencimento.","Intermediário"],
+["Como a publicidade cria desejos?","Analise persuasão, símbolos e comportamento de consumo.","Intermediário"],
+["O que explica o crescimento da cultura de podcasts?","Explore intimidade, áudio e novos formatos de informação.","Básico"],
+["Como a internet mudou a relação entre especialistas e público?","Investigue autoridade, divulgação científica e desinformação.","Avançado"],
+["Por que a nostalgia influencia moda e entretenimento?","Analise memória, ciclos culturais e mercado.","Intermediário"],
+["Como a cultura pop incorpora referências clássicas?","Explore releituras, adaptações e circulação de símbolos.","Intermediário"],
+["O que significa representatividade na mídia?","Investigue visibilidade, estereótipos e produção cultural.","Intermediário"],
+["Como o turismo transforma comunidades locais?","Analise economia, patrimônio e impactos sociais.","Intermediário"],
+["O que é economia da atenção?","Explore plataformas, publicidade e disputa pelo tempo.","Avançado"],
+["Como as cidades moldam estilos de vida?","Investigue mobilidade, espaços públicos e desigualdade urbana.","Intermediário"],
+["Por que celebramos datas comemorativas?","Explore rituais, memória coletiva e construção nacional.","Básico"],
+["Como a cultura de influenciadores altera a confiança?","Investigue autenticidade, publicidade e relações parassociais.","Intermediário"],
+["O que significa envelhecer em uma sociedade jovem?","Explore demografia, cuidado e representações da idade.","Intermediário"],
+["Como o esporte pode produzir identidade coletiva?","Analise pertencimento, nacionalismo e rituais públicos.","Intermediário"],
+["Por que certos sotaques são socialmente prestigiados?","Investigue preconceito linguístico e hierarquias culturais.","Avançado"],
+["Como a música registra transformações sociais?","Explore gêneros musicais, movimentos e contexto histórico.","Intermediário"],
+["O que define uma subcultura?","Investigue estilo, pertencimento e resistência cultural.","Intermediário"],
+["Como a crise climática aparece na cultura contemporânea?","Analise imaginários, ativismo e narrativas ambientais.","Avançado"],
+["A vida privada está se tornando conteúdo público?","Explore exposição, intimidade e plataformas digitais.","Avançado"]
+]};
+Object.entries(extra).forEach(([category,topics])=>data[category].push(...topics));
+
+const $=id=>document.getElementById(id),cats=Object.keys(data);
+let selected="Todas",current=null,index=0,activeTab="saved",saved=JSON.parse(localStorage.getItem("tic-saved")||"[]"),reflections=JSON.parse(localStorage.getItem("tic-reflections")||"[]"),interval=null,remaining=600;
+function persist(){localStorage.setItem("tic-saved",JSON.stringify(saved));localStorage.setItem("tic-reflections",JSON.stringify(reflections))}
+function renderCats(){$("categories").innerHTML=["Todas",...cats].map(c=>`<button class="chip ${selected===c?"active":""}" data-cat="${c}">${c}</button>`).join("");$("categories").querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;renderCats();spin()})}
+function spin(){let pool=selected==="Todas"?cats.flatMap(c=>data[c].map(t=>({cat:c,t}))):data[selected].map(t=>({cat:selected,t}));let choices=pool.filter(x=>!current||x.t[0]!==current.t[0]);if(!choices.length)choices=pool;current=choices[Math.floor(Math.random()*choices.length)];index++;$("topiccat").textContent=current.cat.toUpperCase();$("topic").textContent=current.t[0];$("description").textContent=current.t[1];$("difficulty").textContent="NÍVEL · "+current.t[2].toUpperCase();$("number").textContent="ISSUE Nº "+String(index).padStart(3,"0");$("save").textContent="♡ Salvar pauta"}
+function counts(){$("savedcount").textContent=saved.length+" PAUTAS SALVAS";$("archiveCount").textContent=(activeTab==="saved"?saved:reflections).length+" registros"}
+function archive(){let arr=activeTab==="saved"?saved:reflections;$("archive").innerHTML=arr.length?arr.slice().reverse().map((x,i)=>`<article class="entry"><div class="small">${x.cat} · ${x.date}</div><h3>${x.title}</h3>${x.body?`<p>${x.body}</p>`:""}<button class="btn" data-remove="${arr.length-1-i}">Remover ×</button></article>`).join(""):'<p class="small">Seu arquivo está esperando pelas primeiras ideias.</p>';$("archive").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.remove,1);persist();archive();counts()});counts()}
+$("spin").onclick=spin;
+$("save").onclick=()=>{if(!current)return;if(saved.some(x=>x.title===current.t[0])){$("save").textContent="✓ Já está salva";return}saved.push({cat:current.cat,title:current.t[0],date:new Date().toLocaleDateString("pt-BR")});persist();$("save").textContent="✓ Pauta salva";archive()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));archive()});
+$("saveNote").onclick=()=>{let body=$("notes").value.trim();if(!body){$("noteStatus").textContent="Escreva uma reflexão antes de guardar.";return}reflections.push({cat:current?.cat||"Anotações",title:current?.t[0]||"Reflexão livre",body,date:new Date().toLocaleDateString("pt-BR")});persist();$("notes").value="";$("noteStatus").textContent="Reflexão arquivada.";activeTab="notes";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="notes"));archive()};
+function stop(){if(interval)clearInterval(interval);interval=null}
+function start(m){stop();remaining=m==="research"?600:60;let el=m==="research"?"researchTime":"speechTime";$("timerStatus").textContent=m==="research"?"Pesquisa em andamento. Investigue e questione.":"Hora de falar. Defenda seu argumento.";function draw(){ $(el).textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}draw();interval=setInterval(()=>{remaining--;draw();if(remaining<=0){stop();$("timerStatus").textContent=m==="research"?"Pesquisa concluída. Agora organize suas ideias.":"Desafio de oratória concluído!"}},1000)}
+$("researchStart").onclick=()=>start("research");$("speechStart").onclick=()=>start("speech");
+renderCats();spin();archive();
+</script>
+</body></html>
